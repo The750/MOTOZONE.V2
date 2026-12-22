@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOTOZONE | Discover Your Machine</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="#home" class="logo">MOTO<span>ZONE.</span></a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#bikes">Motorcycles</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <a href="#bikes" class="nav-btn">Explore Bikes →</a>
+
+    </nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="tagline">THE WORLD OF MOTORCYCLES</p>
+
+        <h1>
+            BUILT FOR<br>
+            <span>THE RIDE.</span>
+        </h1>
+
+        <p>
+            Discover legendary machines, explore engineering
+            and find your next motorcycle.
+        </p>
+
+        <a href="#bikes" class="main-btn">Explore Collection →</a>
+
+    </div>
+
+    <div class="hero-label">
+        <span>01 / 04</span>
+        <p>ENGINEERED TO PERFORM</p>
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div>
+        <h2>06+</h2>
+        <p>Featured Motorcycles</p>
+    </div>
+
+    <div>
+        <h2>05</h2>
+        <p>Motorcycle Brands</p>
+    </div>
+
+    <div>
+        <h2>01</h2>
+        <p>Passion. Two Wheels.</p>
+    </div>
+
+</section>
+
+
+<!-- MOTORCYCLES -->
+
+<section class="bikes-section" id="bikes">
+
+    <div class="section-heading">
+
+        <p class="tagline">THE COLLECTION</p>
+
+        <h2>EXPLORE <span>MOTORCYCLES.</span></h2>
+
+        <p>Find the machine that speaks to you.</p>
+
+    </div>
+
+
+    <div class="filters">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search motorcycles..."
+        >
+
+        <select id="brandFilter">
+
+            <option value="all">All Brands</option>
+            <option value="KTM">KTM</option>
+            <option value="Yamaha">Yamaha</option>
+            <option value="Honda">Honda</option>
+            <option value="Kawasaki">Kawasaki</option>
+            <option value="BMW">BMW</option>
+
+        </select>
+
+        <button class="favourites-filter" id="favouritesFilter">
+            ♥ Favourites
+        </button>
+
+    </div>
+
+
+    <div class="bike-container" id="bikeContainer"></div>
+
+
+    <div class="compare-area">
+
+        <h2>BIKE <span>COMPARISON</span></h2>
+
+        <p>Select two motorcycles to compare them.</p>
+
+        <div id="compareSelection"></div>
+
+        <button class="main-btn" id="compareButton">
+            Compare Selected Bikes →
+        </button>
+
+        <div id="comparisonResult"></div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="section-heading">
+
+        <p class="tagline">TWO WHEELS. ENDLESS POSSIBILITIES.</p>
+
+        <h2>THE <span>GALLERY.</span></h2>
+
+    </div>
+
+    <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=85" alt="Motorcycle">
+
+        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1000&q=85" alt="Sport motorcycle">
+
+        <img src="https://images.unsplash.com/photo-1558980394-0c9b9e0b7c3d?auto=format&fit=crop&w=1000&q=85" alt="Motorcycle detail">
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about-section" id="about">
+
+    <p class="tagline">ABOUT MOTOZONE</p>
+
+    <h2>MORE THAN JUST <span>MOTORCYCLES.</span></h2>
+
+    <p>
+        MOTOZONE is a motorcycle discovery platform built by KrIs
+        for enthusiasts who appreciate performance,
+        engineering and the freedom of two wheels.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>MOTO<span>ZONE.</span></h2>
+
+    <p>Built for motorcycle enthusiasts.</p>
+
+    <p>© 2026 MOTOZONE. All rights reserved.</p>
+
+    <p>Designed and developed by <a href="" target="_blank">KrIs</a>.</p>
+
+</footer>
+
+
+<!-- DETAILS MODAL -->
+
+<div class="modal" id="bikeModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal">×</button>
+
+        <div id="modalDetails"></div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

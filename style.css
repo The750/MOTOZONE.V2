@@ -1,0 +1,592 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b0b;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --orange: #ff6500;
+    --dark: #0b0b0b;
+    --card: #151515;
+    --grey: #999;
+}
+
+
+/* NAVIGATION */
+
+header {
+    background: #101010;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #222;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span,
+footer span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.nav-btn,
+.main-btn {
+    background: var(--orange);
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+    transition: .3s;
+}
+
+.nav-btn:hover,
+.main-btn:hover {
+    background: white;
+    color: black;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    position: relative;
+
+    background:
+    linear-gradient(90deg, #000 5%, transparent 100%),
+    url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=85');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tagline {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(70px, 10vw, 120px);
+    line-height: .85;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero-content > p:not(.tagline) {
+    color: #ccc;
+    margin: 30px 0;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.hero-label {
+    position: absolute;
+    bottom: 35px;
+    right: 8%;
+    text-align: right;
+}
+
+.hero-label span {
+    color: var(--orange);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.hero-label p {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* STATS */
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 45px 8%;
+    background: #141414;
+    text-align: center;
+}
+
+.stats h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px;
+    color: var(--orange);
+}
+
+.stats p {
+    color: #999;
+    font-size: 12px;
+}
+
+
+/* MOTORCYCLES */
+
+.bikes-section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2,
+.compare-area h2,
+.about-section h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+}
+
+.section-heading h2 span,
+.compare-area h2 span,
+.about-section h2 span {
+    color: var(--orange);
+}
+
+.section-heading > p:last-child {
+    color: var(--grey);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    background: #191919;
+    border: 1px solid #333;
+    color: white;
+    padding: 15px;
+    font-family: inherit;
+    outline: none;
+}
+
+.filters input {
+    width: 280px;
+}
+
+.filters input:focus {
+    border-color: var(--orange);
+}
+
+.favourites-filter {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--orange);
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.favourites-filter.active {
+    background: var(--orange);
+}
+
+
+/* BIKE CARDS */
+
+.bike-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.bike-card {
+    background: var(--card);
+    border: 1px solid #222;
+    overflow: hidden;
+    transition: .3s;
+    animation: appear .5s ease;
+}
+
+.bike-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--orange);
+}
+
+.bike-image {
+    position: relative;
+}
+
+.bike-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.favourite-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.favourite-btn.saved {
+    color: var(--orange);
+}
+
+.bike-info {
+    padding: 22px;
+}
+
+.brand {
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.bike-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.bike-info p {
+    color: var(--grey);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.card-buttons button {
+    flex: 1;
+    padding: 12px 5px;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--orange);
+    cursor: pointer;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.card-buttons button:hover {
+    background: var(--orange);
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--grey);
+    padding: 40px;
+}
+
+
+/* COMPARISON */
+
+.compare-area {
+    margin-top: 110px;
+    padding: 55px 30px;
+    background: #151515;
+    text-align: center;
+}
+
+.compare-area > p {
+    color: var(--grey);
+    font-size: 13px;
+    margin: 15px 0 30px;
+}
+
+#compareSelection {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.compare-chip {
+    border: 1px solid var(--orange);
+    padding: 12px 20px;
+    color: white;
+    font-size: 12px;
+}
+
+#comparisonResult {
+    margin-top: 30px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.comparison-table th,
+.comparison-table td {
+    border: 1px solid #333;
+    padding: 15px;
+    font-size: 12px;
+}
+
+.comparison-table th {
+    color: var(--orange);
+}
+
+
+/* GALLERY */
+
+.gallery-section {
+    padding: 90px 8%;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: .4s;
+    filter: grayscale(30%);
+}
+
+.gallery img:hover {
+    transform: scale(1.02);
+    filter: grayscale(0%);
+}
+
+
+/* ABOUT */
+
+.about-section {
+    padding: 100px 15%;
+    text-align: center;
+    background: #151515;
+}
+
+.about-section > p:last-child {
+    color: #aaa;
+    line-height: 2;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    padding: 50px 8%;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+}
+
+footer p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #171717;
+    padding: 30px;
+    width: 100%;
+    max-width: 550px;
+    position: relative;
+    border: 1px solid #333;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.modal-content p {
+    color: #aaa;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: var(--orange);
+    border: none;
+    color: white;
+    font-size: 25px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* RESPONSIVENESS */
+
+@media(max-width: 700px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 75px;
+    }
+
+    .stats {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .bikes-section,
+    .gallery-section {
+        padding: 70px 5%;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 250px;
+    }
+
+    .about-section {
+        padding: 70px 8%;
+    }
+
+    .section-heading h2,
+    .about-section h2 {
+        font-size: 38px;
+    }
+
+}
